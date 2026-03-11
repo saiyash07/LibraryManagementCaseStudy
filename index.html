@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>ITM Library Manager</h1>
+    </header>
+
+    <div id="tab-bar">
+        <button class="tab active" onclick="switchTab('home')">Home</button>
+        <button class="tab" onclick="switchTab('books')">Books</button>
+        <button class="tab" onclick="switchTab('members')">Members</button>
+        <button class="tab" onclick="switchTab('transactions')">Transactions</button>
+        <button class="tab" onclick="switchTab('overview')">Overview</button>
+    </div>
+
+    <div id="main">
+
+        <div id="home" class="tab-page active">
+            <div class="landing-hero">
+                <h2>Manage your library with ease and precision.</h2>
+                <p>Register members, track inventory, issue books, and manage fees in one smart system.</p>
+                <button class="btn hero-btn" onclick="switchTab('books')">Add Books</button>
+            </div>
+
+            <div class="landing-info">
+                <h3 class="step-heading">Four Simple Steps</h3>
+                <div class="grid-4">
+                    <div class="landing-card">
+                        <div class="step-num">01</div>
+                        <h4>Register Members</h4>
+                        <p>Create Basic or Premium member profiles with specific borrowing limitations.</p>
+                    </div>
+                    <div class="landing-card">
+                        <div class="step-num">02</div>
+                        <h4>Add Inventory</h4>
+                        <p>Build your full library catalogue by adding books to the digital shelf.</p>
+                    </div>
+                    <div class="landing-card">
+                        <div class="step-num">03</div>
+                        <h4>Issue Books</h4>
+                        <p>Assign available literature to registered members effortlessly.</p>
+                    </div>
+                    <div class="landing-card">
+                        <div class="step-num">04</div>
+                        <h4>Return & Track ✓</h4>
+                        <p>Process returns automatically calculated with late fees based on member tiers.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="landing-info alt-bg">
+                <p class="subtitle">WHY ITM LIBRARY MANAGER</p>
+                <h3>Built for Trust & Speed</h3>
+                <p class="subtitle-desc">Every transaction verified. Every automated fee transparent.</p>
+
+                <div class="grid-4">
+                    <div class="landing-card features">
+                        <h4>Easy Tracking</h4>
+                        <p>Real-time status of all books, marking them available or issued instantly.</p>
+                    </div>
+                    <div class="landing-card features">
+                        <h4>Automated Fees</h4>
+                        <p>No manual math needed. Late fees are calculated strictly based on member tiers.</p>
+                    </div>
+                    <div class="landing-card features">
+                        <h4>Tier-Based Rules</h4>
+                        <p>Premium members get extended grace periods and reduced late fees.</p>
+                    </div>
+                    <div class="landing-card features">
+                        <h4>Quick Overview</h4>
+                        <p>Simple dashboard to see total books, member counts, and active issues at a glance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="books" class="tab-page">
+            <div class="card info-card">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; border-bottom: 1px solid #eee; padding-bottom: 0.4rem;">
+                    <h2 style="margin-bottom: 0px; padding-bottom: 0px; border-bottom: none;">📚 Catalogue Management
+                    </h2>
+                    <button class="btn" onclick="switchTab('members')"
+                        style="background: white; color: #1e3a5f; border: 1px solid #1e3a5f; padding: 0.3rem 0.8rem; font-size: 0.8rem;">+
+                        Register Member</button>
+                </div>
+                <p>Welcome to the central book repository. Please ensure all new entries have complete and accurate
+                    titles and author names. Books added here will be instantly available for members to borrow across
+                    the system.</p>
+                <div class="genre-tags">
+                    <span class="genre-tag">Fiction</span>
+                    <span class="genre-tag">Non-Fiction</span>
+                    <span class="genre-tag">Science & Tech</span>
+                    <span class="genre-tag">History</span>
+                    <span class="genre-tag">Biography</span>
+                    <span class="genre-tag">Business</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Add a Book</h2>
+                <form id="addBookForm">
+                    <div class="row">
+                        <div class="field">
+                            <label for="bookTitle">Title</label>
+                            <input type="text" id="bookTitle" placeholder="Enter book title" required>
+                        </div>
+                        <div class="field">
+                            <label for="bookAuthor">Author</label>
+                            <input type="text" id="bookAuthor" placeholder="Enter author name" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Add Book</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>All Books</h2>
+                <div id="bookList">
+                    <p class="nothing">No books added yet.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="members" class="tab-page">
+            <div class="card info-card">
+                <h2>Member Management & Tiers</h2>
+                <p>Register new patrons and manage their borrowing privileges. Different membership tiers have distinct
+                    borrowing limits, grace periods, and late fee structures.</p>
+                <div class="genre-tags">
+                    <span class="genre-tag">Basic: 3 Books Limit</span>
+                    <span class="genre-tag">Basic: 7 Days Grace</span>
+                    <span class="genre-tag">Premium: 6 Books Limit</span>
+                    <span class="genre-tag">Premium: 14 Days Grace</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Register a Member</h2>
+                <form id="registerForm">
+                    <div class="row">
+                        <div class="field">
+                            <label for="memberName">Name</label>
+                            <input type="text" id="memberName" placeholder="Enter member name" required>
+                        </div>
+                        <div class="field">
+                            <label for="memberTier">Tier</label>
+                            <select id="memberTier">
+                                <option value="basic">Basic</option>
+                                <option value="premium">Premium</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Register</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>All Members</h2>
+                <div id="memberList">
+                    <p class="nothing">No members registered yet.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 1rem; margin-bottom: 2rem;">
+                <button class="btn hero-btn" onclick="switchTab('transactions')">Issue Books &rarr;</button>
+            </div>
+        </div>
+
+        <div id="transactions" class="tab-page">
+            <div class="card info-card">
+                <h2>Transaction & Fee Rules</h2>
+                <p>Record all checkouts and returns here. When returning a book, the system will automatically calculate
+                    any potential late fees based on the member's tier rules.</p>
+                <div class="genre-tags">
+                    <span class="genre-tag">Basic Fee: ₹5 / day</span>
+                    <span class="genre-tag">Premium Fee: ₹2 / day</span>
+                    <span class="genre-tag">Grace Period Applied Automatically</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Issue a Book</h2>
+                <form id="issueForm">
+                    <div class="row">
+                        <div class="field">
+                            <label for="issueBook">Book</label>
+                            <select id="issueBook" required>
+                                <option value="">-- pick a book --</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="issueMember">Member</label>
+                            <select id="issueMember" required>
+                                <option value="">-- pick a member --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Issue</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Return a Book</h2>
+                <form id="returnForm">
+                    <div class="row">
+                        <div class="field">
+                            <label for="returnMember">Member</label>
+                            <select id="returnMember" required>
+                                <option value="">-- pick a member --</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="returnBook">Book</label>
+                            <select id="returnBook" required>
+                                <option value="">-- pick a book --</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="returnDate">Return Date</label>
+                        <input type="date" id="returnDate" required>
+                    </div>
+                    <button type="submit" class="btn">Return</button>
+                </form>
+                <div id="feeBox" style="display:none;"></div>
+            </div>
+
+            <div style="text-align: center; margin-top: 1rem; margin-bottom: 2rem;">
+                <button class="btn hero-btn" onclick="switchTab('overview')">Overview Dashboard &rarr;</button>
+            </div>
+        </div>
+
+        <div id="overview" class="tab-page">
+            <div class="card info-card">
+                <h2>System Dashboard</h2>
+                <p>Monitor your library's key metrics at a glance. This overview aggregates real-time data, showing your
+                    complete catalogue size, available literature, active checkouts, and registered patron count.</p>
+                <div class="genre-tags">
+                    <span class="genre-tag">Live Updates</span>
+                    <span class="genre-tag">Analytics Hub</span>
+                    <span class="genre-tag">Admin Access</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Summary</h2>
+                <div class="stats">
+                    <div class="stat">
+                        <span id="sTotal" class="num">0</span>
+                        <span>Total Books</span>
+                    </div>
+                    <div class="stat">
+                        <span id="sAvail" class="num">0</span>
+                        <span>Available</span>
+                    </div>
+                    <div class="stat">
+                        <span id="sIssued" class="num">0</span>
+                        <span>Issued</span>
+                    </div>
+                    <div class="stat">
+                        <span id="sMembers" class="num">0</span>
+                        <span>Members</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="text-align:center;">
+                <h2 style="color: #c0392b; border-bottom: none; margin-bottom: 0.2rem;">Danger Zone</h2>
+                <p style="margin-bottom: 1rem; color: #666; font-size: 0.9rem;">Want to start fresh? This action is
+                    irreversible and will permanently delete all books, members, and transaction history.</p>
+                <button class="btn danger" onclick="clearAll()">Clear All Data</button>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Library Management System - ITM Skills University</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
